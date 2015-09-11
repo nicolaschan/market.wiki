@@ -160,25 +160,13 @@ Response:
 ```
 ---
 # POST Requests
-- **POST** `/api` Send money to another user
+- **POST** `/api/send` Send money to another user
 
 Data to send:
 ```js
 {
-  page: 'send',
-  data: {
-    payment: {
-      amount: Number,
-      to: String,
-      memo: String
-    }
-  }
-}
-```
-Response:
-```js
-{
-  success: Boolean,
-  message: String
+  amount: Number,
+  to: String,
+  memo: String
 }
 ```
