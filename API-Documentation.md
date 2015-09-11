@@ -148,7 +148,7 @@ Returns:
 ```
 ---
 # POST Requests
-All post requests receive a response in the format of
+All post requests (except signin) receive a response in the format of
 ```js
 {
   success: Boolean,
