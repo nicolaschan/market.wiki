@@ -155,7 +155,7 @@ All post requests receive a response in the format of
   message: String // Message is not always provided
 }
 ```
-
+---
 - **POST** `/api/send` Send money to another user
 
 Data to send:
@@ -164,5 +164,14 @@ Data to send:
   amount: Number,
   to: String, // Username or #BankID (Bank ID is specified by beginning with a #)
   memo: String
+}
+```
+---
+- **POST** `/api/signin` Sign in to an account
+Data to send:
+```js
+{
+  username: String, // Username or #BankID (Bank ID is specified by beginning with a #)
+  password: String
 }
 ```
