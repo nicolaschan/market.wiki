@@ -1,33 +1,52 @@
-- **GET** `/api?page=navbar` Returns information about the current user's account (used in the navbar)
+- **GET** `/api/user` Returns information about the current user's account
+
+Options: 
+
+`?fields=<comma separated field names>` Get only specified fields
+
+Returns:
 ```js
 {
   username: String,
+  bankid: String,
   balance: Number,
+  tagline: String,
   taxRate: Number,
-  isAdmin: Boolean
+  isAdmin: Boolean,
+  trusted: Boolean,
+  taxExempt: Boolean
 }
 ```
 ---
-- **GET** `/api?page=buy` Returns items for sale
+- **GET** `/api/buy` Returns items for sale
+
+Options:
+
+`?limit=<number>` Limit the number of items returned
+
+Returns:
 ```js
-{
-  items: [
-    {
-      id: String,
-      owner: String,
-      name: String,
-      description: String,
-      price: Number,
-      quantity: Number,
-      image: String,
-      forSale: Boolean,
-      quicklink: String
-    }
-  ]
-}
+[
+  {
+    id: String,
+    owner: String,
+    name: String,
+    description: String,
+    price: Number,
+    quantity: Number,
+    image: String,
+    forSale: Boolean,
+    quicklink: String
+  }
+]
 ```
 ---
-- **GET** `/api?page=sell` Returns your items
+- **GET** `/api/items` Returns your items
+Options:
+
+`?limit=<number>` Limit the number of items returned
+
+Returns:
 ```js
 [
   {
@@ -45,16 +64,12 @@
 ]
 ```
 ---
-- **GET** `/api?page=profile` Returns information about the user's account (used in the profile page)
-```js
-{
-  username: String,
-  bankid: String,
-  tagline: String
-}
-```
----
-- **GET** `/api?page=find` Returns a list of users
+- **GET** `/api/users` Returns a list of users
+Options:
+
+`?limit=<number>` Limit the number of users returned
+
+Returns:
 ```js
 [
   {
@@ -68,7 +83,12 @@
 ]
 ```
 ---
-- **GET** `/api?page=transactions` Returns the current user's transactions
+- **GET** `/api/transactions` Returns the current user's transactions
+Options:
+
+`?limit=<number>` Limit the number of transactions returned
+
+Returns:
 ```js
 {
   transactions: [
@@ -88,7 +108,12 @@
 }
 ```
 ---
-- **GET** `/api?page=receipts` Returns the current user's receipts
+- **GET** `/api/receipts` Returns the current user's receipts
+Options:
+
+`?limit=<number>` Limit the number of receipts returned
+
+Returns:
 ```js
 {
   receipts: [
