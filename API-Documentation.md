@@ -148,13 +148,21 @@ Returns:
 ```
 ---
 # POST Requests
+All post requests receive a response in the format of
+```js
+{
+  success: Boolean,
+  message: String // Message is not always provided
+}
+```
+
 - **POST** `/api/send` Send money to another user
 
 Data to send:
 ```js
 {
   amount: Number,
-  to: String,
+  to: String, // Username or #BankID (Bank ID is specified by beginning with a #)
   memo: String
 }
 ```
