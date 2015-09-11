@@ -91,22 +91,20 @@ Options:
 
 Returns:
 ```js
-{
-  transactions: [
-    from: {
-      username: String,
-      bankid: String
-    },
-    to: {
-      username: String,
-      bankid: String
-    },
-    amount: Number,
-    memo: String,
-    date: String,
-    generated: Boolean
-  ]
-}
+[
+  from: {
+    username: String,
+    bankid: String
+  },
+  to: {
+    username: String,
+    bankid: String
+  },
+  amount: Number,
+  memo: String,
+  date: String,
+  generated: Boolean
+]
 ```
 ---
 - **GET** `/api/receipts` Returns the current user's receipts
@@ -116,29 +114,27 @@ Options:
 
 Returns:
 ```js
-{
-  receipts: [
-    {
-      id: String,
-      proof: String,
-      buyer: {
-        username: String,
-        bankid: String
-      },
-      seller: {
-        username: String,
-        bankid: String
-      },
-      date: String,
-      item: {
-        name: String,
-        quantity: Number,
-        description: String,
-        instructions: String
-      }
+[
+  {
+    id: String,
+    proof: String,
+    buyer: {
+      username: String,
+      bankid: String
+    },
+    seller: {
+      username: String,
+      bankid: String
+    },
+    date: String,
+    item: {
+      name: String,
+      quantity: Number,
+      description: String,
+      instructions: String
     }
-  ]
-}
+  }
+]
 ```
 ---
 - **POST** `/api` Purchase an item from the market
