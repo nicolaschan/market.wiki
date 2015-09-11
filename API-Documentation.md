@@ -25,6 +25,8 @@ Options:
 
 `?limit=<number>` Limit the number of items returned
 
+`?skip=<number>` Number of items to skip
+
 Returns:
 ```js
 [
@@ -46,6 +48,8 @@ Returns:
 Options:
 
 `?limit=<number>` Limit the number of items returned
+
+`?skip=<number>` Number of items to skip
 
 Returns:
 ```js
@@ -70,6 +74,8 @@ Options:
 
 `?limit=<number>` Limit the number of users returned
 
+`?skip=<number>` Number of users to skip
+
 Returns:
 ```js
 [
@@ -88,6 +94,8 @@ Returns:
 Options:
 
 `?limit=<number>` Limit the number of transactions returned
+
+`?skip=<number>` Number of transactions to skip
 
 Returns:
 ```js
@@ -112,6 +120,8 @@ Options:
 
 `?limit=<number>` Limit the number of receipts returned
 
+`?skip=<number>` Number of receipts to skip
+
 Returns:
 ```js
 [
@@ -135,28 +145,6 @@ Returns:
     }
   }
 ]
-```
----
-- **POST** `/api` Purchase an item from the market
-
-Data to send:
-```js
-{
-  page: 'buy',
-  data: {
-    item: {
-      id: String
-    },
-    quantity: Number
-  }
-}
-```
-Response:
-```js
-{
-  success: Boolean,
-  message: String
-}
 ```
 ---
 # POST Requests
