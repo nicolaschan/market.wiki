@@ -1,3 +1,4 @@
+# GET Requests
 - **GET** `/api/user` Returns information about the current user's account
 
 Options: 
@@ -162,6 +163,7 @@ Response:
 }
 ```
 ---
+# POST Requests
 - **POST** `/api` Send money to another user
 
 Data to send:
