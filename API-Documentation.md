@@ -114,3 +114,48 @@
   ]
 }
 ```
+---
+- **POST** `/api` Purchase an item from the market
+
+Data to send:
+```js
+{
+  page: 'buy',
+  data: {
+    item: {
+      id: String
+    },
+    quantity: Number
+  }
+}
+```
+Response:
+```js
+{
+  success: Boolean,
+  message: String
+}
+```
+---
+- **POST** `/api` Send money to another user
+
+Data to send:
+```js
+{
+  page: 'send',
+  data: {
+    payment: {
+      amount: Number,
+      to: String,
+      memo: String
+    }
+  }
+}
+```
+Response:
+```js
+{
+  success: Boolean,
+  message: String
+}
+```
