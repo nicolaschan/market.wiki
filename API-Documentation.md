@@ -45,6 +45,7 @@ Returns:
 ```
 ---
 - **GET** `/api/items` Returns your items
+
 Options:
 
 `?limit=<number>` Limit the number of items returned
@@ -70,6 +71,7 @@ Returns:
 ```
 ---
 - **GET** `/api/users` Returns a list of users
+
 Options:
 
 `?limit=<number>` Limit the number of users returned
@@ -91,6 +93,7 @@ Returns:
 ```
 ---
 - **GET** `/api/transactions` Returns the current user's transactions
+
 Options:
 
 `?limit=<number>` Limit the number of transactions returned
@@ -116,6 +119,7 @@ Returns:
 ```
 ---
 - **GET** `/api/receipts` Returns the current user's receipts
+
 Options:
 
 `?limit=<number>` Limit the number of receipts returned
