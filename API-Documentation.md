@@ -1,4 +1,4 @@
-- **GET** `/api?page=navbar` Returns information about your account
+- **GET** `/api?page=navbar` Returns information about the current user's account (used in the navbar)
 ```js
 {
   username: String,
@@ -43,4 +43,74 @@
     quicklink: String
   }
 ]
+```
+---
+- **GET** `/api?page=profile` Returns information about the user's account (used in the profile page)
+```js
+{
+  username: String,
+  bankid: String,
+  tagline: String
+}
+```
+---
+- **GET** `/api?page=find` Returns a list of users
+```js
+[
+  {
+    id: String,
+    username: String,
+    bankid: String,
+    tagline: String,
+    balance: Number,
+    taxExempt: Boolean
+  }
+]
+```
+---
+- **GET** `/api?page=transactions` Returns the current user's transactions
+```js
+{
+  transactions: [
+    from: {
+      username: String,
+      bankid: String
+    },
+    to: {
+      username: String,
+      bankid: String
+    },
+    amount: Number,
+    memo: String,
+    date: String,
+    generated: Boolean
+  ]
+}
+```
+---
+- **GET** `/api?page=receipts` Returns the current user's receipts
+```js
+{
+  receipts: [
+    {
+      id: String,
+      proof: String,
+      buyer: {
+        username: String,
+        bankid: String
+      },
+      seller: {
+        username: String,
+        bankid: String
+      },
+      date: String,
+      item: {
+        name: String,
+        quantity: Number,
+        description: String,
+        instructions: String
+      }
+    }
+  ]
+}
 ```
