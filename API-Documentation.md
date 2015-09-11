@@ -157,6 +157,7 @@ All post requests receive a response in the format of
 ```
 ---
 - **POST** `/api/signin` Sign in to an account
+
 Data to send:
 ```js
 {
