@@ -15,7 +15,9 @@ Returns:
   taxRate: Number,
   isAdmin: Boolean,
   trusted: Boolean,
-  taxExempt: Boolean
+  taxExempt: Boolean,
+  isMoneySource: Boolean,
+  isMoneyVoid: Boolean
 }
 ```
 ---
