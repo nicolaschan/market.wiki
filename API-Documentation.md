@@ -159,11 +159,40 @@ Returns:
 [
   {
     _id: String,
-    username: String,
-    bankid: String,
-    balance: Number,
-    tagline: String,
-    taxExempt: Boolean
+    from: {
+      username: String,
+      bankid: String
+    },
+    to: {
+      username: String,
+      bankid: String
+    },
+    amount: Number,
+    memo: String,
+    date: String,
+    generated: Boolean
   }
 ]
+```
+---
+- **GET** `/api/quicklink` Returns a quicklink result
+
+Options:
+
+`?link=String` Quicklink ID
+
+Returns:
+```js
+{
+  item: {
+    _id: String,
+    owner: String,
+    name: String,
+    quantity: Number,
+    instructions: String,
+    image: String,
+    forSale: Boolean,
+    quicklink: String
+  }
+}
 ```
