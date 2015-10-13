@@ -1,4 +1,19 @@
 # GET Requests
+- **GET** `/api/config` Returns information about the market's configuration
+
+Options:
+
+`?fields=<comma separated field names>` Get only specified fields
+
+Returns:
+```js
+{
+  title: String,
+  footer: String,
+  captcha_site_key: String
+}
+```
+---
 - **GET** `/api/user` Returns information about the current user's account
 
 Options: 
@@ -8,6 +23,7 @@ Options:
 Returns:
 ```js
 {
+  id: String,
   username: String,
   bankid: String,
   balance: Number,
@@ -16,27 +32,35 @@ Returns:
   isAdmin: Boolean,
   trusted: Boolean,
   taxExempt: Boolean,
-  isMoneySource: Boolean,
-  isMoneyVoid: Boolean
+  isMoneyFactory: Boolean
 }
 ```
 ---
-- **GET** `/api/buy` Returns items for sale
+- **GET** `/api/math/calculate-tax` Calculates the tax on a given amount
 
 Options:
 
-`?limit=<number>` Limit the number of items returned
+`?amount=Number` Amount to calculate tax for
 
-`?skip=<number>` Number of items to skip
+Returns:
+```js
+Number
+```
+---
+- **GET** `/api/buy` Returns a list of available items to buy
+
+Options:
+
+`?limit=Number` Get only certain number of fields
+`?skip=Number` Skip a number of elements
 
 Returns:
 ```js
 [
   {
-    id: String,
+    _id: String,
     owner: String,
     name: String,
-    description: String,
     price: Number,
     quantity: Number,
     image: String,
@@ -46,22 +70,20 @@ Returns:
 ]
 ```
 ---
-- **GET** `/api/items` Returns your items
+- **GET** `/api/items` Returns a list of the current user's items
 
 Options:
 
-`?limit=<number>` Limit the number of items returned
-
-`?skip=<number>` Number of items to skip
+`?limit=Number` Get only certain number of fields
+`?skip=Number` Skip a number of elements
 
 Returns:
 ```js
 [
   {
-    id: String,
+    _id: String,
     owner: String,
     name: String,
-    description: String,
     price: Number,
     quantity: Number,
     instructions: String,
@@ -72,67 +94,39 @@ Returns:
 ]
 ```
 ---
-- **GET** `/api/users` Returns a list of users
+- **GET** `/api/users` Returns a list of the registered users
 
 Options:
 
-`?limit=<number>` Limit the number of users returned
-
-`?skip=<number>` Number of users to skip
+`?limit=Number` Get only certain number of fields
+`?skip=Number` Skip a number of elements
 
 Returns:
 ```js
 [
   {
-    id: String,
+    _id: String,
     username: String,
     bankid: String,
-    tagline: String,
     balance: Number,
+    tagline: String,
     taxExempt: Boolean
   }
 ]
 ```
 ---
-- **GET** `/api/transactions` Returns the current user's transactions
+- **GET** `/api/receipts` Returns a list of the current user's receipts
 
 Options:
 
-`?limit=<number>` Limit the number of transactions returned
-
-`?skip=<number>` Number of transactions to skip
-
-Returns:
-```js
-[
-  from: {
-    username: String,
-    bankid: String
-  },
-  to: {
-    username: String,
-    bankid: String
-  },
-  amount: Number,
-  memo: String,
-  date: String,
-  generated: Boolean
-]
-```
----
-- **GET** `/api/receipts` Returns the current user's receipts
-
-Options:
-
-`?limit=<number>` Limit the number of receipts returned
-
-`?skip=<number>` Number of receipts to skip
+`?limit=Number` Get only certain number of fields
+`?skip=Number` Skip a number of elements
 
 Returns:
 ```js
 [
   {
-    id: String,
+    _id: String,
     proof: String,
     buyer: {
       username: String,
@@ -153,32 +147,23 @@ Returns:
 ]
 ```
 ---
-# POST Requests
-All post requests (except signin) receive a response in the format of
-```js
-{
-  success: Boolean,
-  message: String // Message is not always provided
-}
-```
----
-- **POST** `/api/signin` Sign in to an account
+- **GET** `/api/transactions` Returns a list of the current user's transactions
 
-Data to send:
-```js
-{
-  username: String, // Username or #BankID (Bank ID is specified by beginning with a #)
-  password: String
-}
-```
----
-- **POST** `/api/send` Send money to another user
+Options:
 
-Data to send:
+`?limit=Number` Get only certain number of fields
+`?skip=Number` Skip a number of elements
+
+Returns:
 ```js
-{
-  amount: Number,
-  to: String, // Username or #BankID (Bank ID is specified by beginning with a #)
-  memo: String
-}
+[
+  {
+    _id: String,
+    username: String,
+    bankid: String,
+    balance: Number,
+    tagline: String,
+    taxExempt: Boolean
+  }
+]
 ```
